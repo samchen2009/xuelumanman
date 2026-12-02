@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
 const navItems = [
+  { href: "#ai", label: "小鹿 AI" },
   { href: "#features", label: "功能介绍" },
   { href: "#how", label: "使用方式" },
   { href: "#faq", label: "常见问题" },

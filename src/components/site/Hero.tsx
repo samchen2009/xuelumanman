@@ -13,7 +13,7 @@ export function Hero() {
             学过的，都能找回来
           </h1>
           <p className="mx-auto mt-6 max-w-[36rem] text-base leading-8 text-muted-foreground sm:text-lg">
-            把试卷、成绩和错题归到同一份学习档案。想复盘时，能从一道错题找到原卷，也能回看几次考试之间的变化。
+            上传一张试卷，就能开始 AI 解析与批改。看清每题得了几分、错在哪一步，失分题会收进错题本，想重做时还能找到原卷和逐题详解。
           </p>
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Button asChild variant="hero" size="xl">
@@ -23,7 +23,7 @@ export function Hero() {
               <a href="#how">了解使用方式</a>
             </Button>
           </div>
-          <p className="mt-5 text-sm text-muted-foreground">资料默认保存在电脑上，AI 功能可按需设置。</p>
+          <p className="mt-5 text-sm text-muted-foreground">资料默认保存在电脑上。使用 AI 批改前，请先在应用内连接可用的 AI 服务。</p>
         </div>
         <figure className="mx-auto mt-12 max-w-5xl sm:mt-16">
           <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-window sm:rounded-2xl">
