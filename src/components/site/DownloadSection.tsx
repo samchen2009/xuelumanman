@@ -45,6 +45,11 @@ export function DownloadSection() {
             <p className="mt-4 text-base leading-8 text-muted-foreground">
               按电脑的系统和处理器选择安装包。
             </p>
+            {siteConfig.downloadPreview && siteConfig.downloads.some((target) => target.url) && (
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                公开测试版。安装包未经正式签名，系统可能显示安全提示。
+              </p>
+            )}
           </div>
           <div className="relative mx-auto mt-9 grid max-w-5xl gap-4 md:grid-cols-3">
             {siteConfig.downloads.map((target) => (

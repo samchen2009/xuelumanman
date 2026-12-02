@@ -26,6 +26,7 @@ const env = import.meta.env;
 export const siteConfig = {
   name: "学鹿漫漫",
   shortIntro: "面向学生与家长的本地学习工作台。用一份资料库归档试卷、学习记录与错题。",
+  downloadPreview: env.VITE_DOWNLOAD_PREVIEW === "true",
   downloads: [
     {
       id: "macos",
