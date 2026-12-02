@@ -1,10 +1,12 @@
 import { Download, Laptop, Monitor } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { fetchDesktopDownloads, type DesktopDownloads } from "@/config/desktopDownloads";
 import { siteConfig, type DownloadTarget } from "@/config/site";
 
-function PlatformCard({ target }: { target: DownloadTarget }) {
-  const Icon = target.id === "macos" ? Laptop : Monitor;
+function PlatformCard({ target, loading }: { target: DownloadTarget; loading: boolean }) {
+  const Icon = target.id === "windows-x64" ? Monitor : Laptop;
   return (
     <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-soft">
       <span className="flex size-11 items-center justify-center rounded-xl bg-sage-soft text-sage-deep">
@@ -24,7 +26,7 @@ function PlatformCard({ target }: { target: DownloadTarget }) {
           </Button>
         ) : (
           <p className="rounded-xl border border-border bg-paper px-4 py-3 text-center text-sm text-muted-foreground">
-            安装包尚未发布
+            {loading ? "正在读取安装包…" : "安装包尚未发布"}
           </p>
         )}
       </div>
@@ -33,6 +35,28 @@ function PlatformCard({ target }: { target: DownloadTarget }) {
 }
 
 export function DownloadSection() {
+  const [release, setRelease] = useState<DesktopDownloads | null>();
+  useEffect(() => {
+    const controller = new AbortController();
+    let mounted = true;
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    void fetchDesktopDownloads(controller.signal)
+      .then((result) => { if (mounted) setRelease(result); })
+      .catch(() => { if (mounted) setRelease(null); })
+      .finally(() => window.clearTimeout(timeout));
+    return () => {
+      mounted = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, []);
+
+  const loading = release === undefined;
+  const downloads = siteConfig.downloads.map((target) => release
+    ? { ...target, url: release.urls.get(target.id) ?? null, version: release.version }
+    : loading ? { ...target, url: null, version: undefined } : target);
+  const preview = Boolean(release) || siteConfig.downloadPreview;
+
   return (
     <section id="download" aria-labelledby="download-title" className="scroll-mt-16">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
@@ -45,15 +69,15 @@ export function DownloadSection() {
             <p className="mt-4 text-base leading-8 text-muted-foreground">
               按电脑的系统和处理器选择安装包。
             </p>
-            {siteConfig.downloadPreview && siteConfig.downloads.some((target) => target.url) && (
+            {preview && downloads.some((target) => target.url) && (
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 公开测试版。安装包未经正式签名，系统可能显示安全提示。
               </p>
             )}
           </div>
           <div className="relative mx-auto mt-9 grid max-w-5xl gap-4 md:grid-cols-3">
-            {siteConfig.downloads.map((target) => (
-              <PlatformCard key={target.name} target={target} />
+            {downloads.map((target) => (
+              <PlatformCard key={target.id} target={target} loading={loading} />
             ))}
           </div>
         </div>

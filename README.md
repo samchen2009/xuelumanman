@@ -14,7 +14,9 @@ npm run build
 
 ## 桌面安装包
 
-将已确认可公开分发的安装包发布到 HTTPS 地址。在 `.env.production` 中按平台配置下面的公开构建变量，然后重新构建并部署。可用 `.env.production.local` 做本地覆盖。设置 `VITE_DOWNLOAD_PREVIEW=true` 会显示公开测试版说明。留空时对应平台显示「安装包尚未发布」。
+线上官网从同源 `/desktop-downloads.json` 读取最新公开测试版。ECS 从桌面验收目录选取最新完整版本，校验三个安装包后更新下载清单。网站按清单显示版本和链接，日常发版无需重新构建网站。 [桌面发布与部署说明](https://github.com/samchen2009/studyroad/blob/master/docs/desktop-release-ci.md)
+
+`.env.production` 提供下载清单首次部署前的公开下载链接，也可通过 `.env.production.local` 在本地覆盖。下面的值会进入公开构建产物。设置 `VITE_DOWNLOAD_PREVIEW=true` 会显示公开测试版说明。
 
 | 平台 | 安装包地址 | 版本（可选） |
 | --- | --- | --- |

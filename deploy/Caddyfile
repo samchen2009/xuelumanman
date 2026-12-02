@@ -16,5 +16,11 @@ www.xuelumanman.com {
 	@site path / /index.html /brand.png /workspace.png /agent.png
 	header @site Cache-Control "no-cache"
 
+	handle /desktop-downloads.json {
+		root * /srv/xuelumanman/downloads
+		header Cache-Control "no-store"
+		file_server
+	}
+
 	file_server
 }
