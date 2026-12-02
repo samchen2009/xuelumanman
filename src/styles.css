@@ -1,0 +1,218 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 学鹿漫漫官网设计样式
+ * Warm paper white, deep ink gray, low-saturation sage green.
+ * Thin borders, soft shadows, generous whitespace, moderate radius.
+ */
+
+@theme inline {
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: "Noto Serif SC", "Songti SC", "Noto Sans SC", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand extras */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-deep: var(--sage-deep);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-ink: var(--amber-ink);
+  --color-window: var(--window);
+  --color-window-bar: var(--window-bar);
+
+  --shadow-soft: var(--shadow-soft-value);
+  --shadow-window: var(--shadow-window-value);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #f7f9f4;
+  --foreground: oklch(0.26 0.008 75);
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: oklch(0.26 0.008 75);
+  --popover: oklch(0.995 0.004 85);
+  --popover-foreground: oklch(0.26 0.008 75);
+  --primary: #285948;
+  --primary-foreground: oklch(0.985 0.006 85);
+  --secondary: oklch(0.955 0.01 85);
+  --secondary-foreground: oklch(0.3 0.01 75);
+  --muted: oklch(0.955 0.009 85);
+  --muted-foreground: oklch(0.48 0.012 75);
+  --accent: oklch(0.94 0.025 155);
+  --accent-foreground: oklch(0.32 0.05 158);
+  --destructive: oklch(0.56 0.16 30);
+  --destructive-foreground: oklch(0.985 0.006 85);
+  --border: oklch(0.905 0.01 85);
+  --input: oklch(0.88 0.012 85);
+  --ring: oklch(0.55 0.07 158);
+
+  --paper: #eef3eb;
+  --surface: oklch(0.995 0.004 85);
+  --sage: oklch(0.62 0.07 158);
+  --sage-soft: oklch(0.935 0.03 155);
+  --sage-deep: oklch(0.38 0.055 160);
+  --amber-soft: oklch(0.95 0.035 80);
+  --amber-ink: oklch(0.45 0.08 65);
+  --window: oklch(0.993 0.004 85);
+  --window-bar: oklch(0.96 0.008 85);
+
+  --shadow-soft-value: 0 1px 2px oklch(0.3 0.02 75 / 0.04), 0 8px 24px -12px oklch(0.3 0.02 75 / 0.12);
+  --shadow-window-value: 0 1px 2px oklch(0.3 0.02 75 / 0.05), 0 30px 60px -30px oklch(0.3 0.03 120 / 0.28), 0 12px 24px -16px oklch(0.3 0.02 75 / 0.14);
+
+  --chart-1: oklch(0.52 0.07 158);
+  --chart-2: oklch(0.66 0.08 70);
+  --chart-3: oklch(0.55 0.05 230);
+  --chart-4: oklch(0.72 0.06 120);
+  --chart-5: oklch(0.6 0.06 30);
+  --sidebar: #eef3eb;
+  --sidebar-foreground: oklch(0.3 0.01 75);
+  --sidebar-primary: #285948;
+  --sidebar-primary-foreground: oklch(0.985 0.006 85);
+  --sidebar-accent: oklch(0.935 0.03 155);
+  --sidebar-accent-foreground: oklch(0.32 0.05 158);
+  --sidebar-border: oklch(0.905 0.01 85);
+  --sidebar-ring: oklch(0.55 0.07 158);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "palt" 1;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background: var(--sage-soft);
+    color: var(--sage-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Faint ruled-paper texture for hero background */
+@utility bg-ruled {
+  background-image:
+    linear-gradient(to bottom, transparent 31px, color-mix(in oklab, var(--border) 55%, transparent) 32px);
+  background-size: 100% 32px;
+}
+
+@utility text-balance-cjk {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Gentle scroll reveal; driven by data-visible set from IntersectionObserver */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: var(--line-length, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility animate-draw {
+  stroke-dasharray: var(--line-length, 600);
+  stroke-dashoffset: var(--line-length, 600);
+  animation: draw-line 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
