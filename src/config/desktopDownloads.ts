@@ -22,7 +22,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function parseDesktopDownloads(value: unknown): DesktopDownloads | null {
   if (!isRecord(value) || value.schemaVersion !== 1 || value.preview !== true) return null;
   const { version, packages } = value;
-  const parts = typeof version === "string" && /^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.0$/.exec(version);
+  const parts = typeof version === "string" && /^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.[05]$/.exec(version);
   if (!parts || parts[0] !== version || Number(parts[1]) > 255 || Number(parts[2]) > 255 ||
       !Array.isArray(packages) || packages.length !== Object.keys(extensions).length) return null;
 
